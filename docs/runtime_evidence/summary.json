@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "provider": "mock",
+  "provider_boundary": "No authorized OpenAI-compatible key or local Ollama model was available; MockProvider is explicitly selected. Tool execution, policy decisions, workflow traversal, trace writing, and report/export files are real.",
+  "runs": [
+    {
+      "run_id": "customer-feedback-proof",
+      "pack": "Customer Feedback Intelligence Team",
+      "waiting_for_approval": false,
+      "steps": 5,
+      "used_tools": [
+        "csv_analyzer",
+        "markdown_report",
+        "json_export",
+        "markdown_report"
+      ],
+      "trace_events": 14,
+      "approval_count": 0,
+      "elapsed_ms": 3.645
+    },
+    {
+      "run_id": "research-approval-proof",
+      "pack": "Research Team",
+      "waiting_for_approval": true,
+      "steps": 2,
+      "used_tools": [
+        "file_reader"
+      ],
+      "trace_events": 6,
+      "approval_count": 1,
+      "elapsed_ms": 2.823
+    }
+  ],
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 2.0,
+    "rendered_frames": 20,
+    "decoded_frames": 20
+  },
+  "artifacts": {
+    "agent-runtime-trace.json": {
+      "bytes": 26906,
+      "sha256": "cb5c8b41ade803854c42db71169b89280e32d8b4b296e36fd79efa3550c1dc2d"
+    },
+    "agent-runtime-trace.csv": {
+      "bytes": 11110,
+      "sha256": "e2bc0607998ccd7a62f4ca966a5f6cef59f0cfb6d402020edfdf8a7e4552fa88"
+    },
+    "agent-runtime-trace.mp4": {
+      "bytes": 413998,
+      "sha256": "abc4eff5fc33d7ca7965029dfed657ae0f48930facd35537010d5fbc349da3b3"
+    },
+    "agent-runtime-trace-poster.jpg": {
+      "bytes": 61685,
+      "sha256": "535844113bd4b74b0b74ec0f7ae959681a3baeb383c5cdafd57121223baa13c4"
+    }
+  }
+}

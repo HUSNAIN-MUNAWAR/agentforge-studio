@@ -1,4 +1,4 @@
-.PHONY: dev test eval validate-packs docker-config frontend-build worker
+.PHONY: dev test eval validate-packs docker-config frontend-build worker runtime-evidence
 
 dev:
 	docker compose up --build
@@ -15,6 +15,9 @@ validate-packs:
 
 eval:
 	python evals/run_local_eval.py
+
+runtime-evidence:
+	python scripts/generate_runtime_evidence.py
 
 docker-config:
 	docker compose config

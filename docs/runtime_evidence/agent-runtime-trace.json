@@ -1,0 +1,416 @@
+[
+  {
+    "run_id": "customer-feedback-proof",
+    "pack": "Customer Feedback Intelligence Team",
+    "provider": "mock",
+    "result": {
+      "waiting_for_approval": false,
+      "error": null,
+      "steps": 5,
+      "used_tools": [
+        "csv_analyzer",
+        "markdown_report",
+        "json_export",
+        "markdown_report"
+      ],
+      "output_bytes": 7257
+    },
+    "approval_count": 0,
+    "trace": [
+      {
+        "event_type": "workflow_started",
+        "input_summary": "Analyze the provided customer feedback and produce an evidence-backed executive summary.",
+        "output_summary": "Workflow type: planner_executor",
+        "span_id": "97ced11b-b773-4b4b-a864-477cd776dec0",
+        "sequence": 1,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "agent_step",
+        "agent_id": "planner",
+        "node_id": "planner",
+        "input_summary": "Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Planner Agent\nRole: Plans the feedback analysis\nGoal: Decide analysis steps\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\nNo tool results yet.\n\nPrevious agent outputs:\nNo previous agent outputs yet.\n\nReturn an actionable, structured answer for your part of the workflow.",
+        "output_summary": "[MOCK PROVIDER OUTPUT - configure OPENAI_API_KEY or Ollama for real LLM output]\nRole focus: You are Planner Agent. Work only within the AgentForge local workflow. Be specific, structured, and honest about uncertainty.\nTask context: Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Planner Agent\nRole: Plans the feedback analysis\nGoal: Decide analysis steps\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\nNo tool results yet.\n\nPrevious agent outputs:\nNo previous agent outputs yet.\n\nReturn an actionable, structured answer for your part of the workflow.\nProduced a structured local dry-run response from provided context.",
+        "latency_ms": 0,
+        "token_usage": {
+          "prompt_chars": 521
+        },
+        "cost_estimate": 0.0,
+        "span_id": "e211034d-52ef-41cc-b2cc-9058b96965bc",
+        "sequence": 2,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "policy_check",
+        "agent_id": "cleaner",
+        "tool_name": "csv_analyzer",
+        "tool_input": {
+          "path": "E:\\Github Profile Project Enhancment\\agentforge-studio\\sample_data\\customer_feedback.csv",
+          "size_bytes": 383
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "output_summary": "Allowed by policy",
+        "span_id": "4fc2b9bf-2841-46d5-ab77-5cad478e128a",
+        "sequence": 3,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "tool_call",
+        "agent_id": "cleaner",
+        "tool_name": "csv_analyzer",
+        "tool_input": {
+          "path": "E:\\Github Profile Project Enhancment\\agentforge-studio\\sample_data\\customer_feedback.csv",
+          "size_bytes": 383
+        },
+        "tool_output": {
+          "path": "E:\\Github Profile Project Enhancment\\agentforge-studio\\sample_data\\customer_feedback.csv",
+          "row_count": 5,
+          "columns": [
+            "id",
+            "customer",
+            "plan",
+            "feedback",
+            "severity",
+            "rating"
+          ],
+          "missing_values": {
+            "id": 0,
+            "customer": 0,
+            "plan": 0,
+            "feedback": 0,
+            "severity": 0,
+            "rating": 0
+          },
+          "numeric_stats": {
+            "id": {
+              "min": 1.0,
+              "max": 5.0,
+              "mean": 3.0
+            },
+            "rating": {
+              "min": 2.0,
+              "max": 4.0,
+              "mean": 2.8
+            }
+          },
+          "sample_rows": [
+            {
+              "id": "1",
+              "customer": "Amina",
+              "plan": "Pro",
+              "feedback": "Dashboard is slow when loading large CSV exports",
+              "severity": "high",
+              "rating": "2"
+            },
+            {
+              "id": "2",
+              "customer": "Omar",
+              "plan": "Free",
+              "feedback": "I cannot find the export button on mobile",
+              "severity": "medium",
+              "rating": "3"
+            },
+            {
+              "id": "3",
+              "customer": "Sara",
+              "plan": "Enterprise",
+              "feedback": "Great support but PDF upload failed twice",
+              "severity": "high",
+              "rating": "2"
+            },
+            {
+              "id": "4",
+              "customer": "Usman",
+              "plan": "Pro",
+              "feedback": "Charts are useful but the filter labels are confusing",
+              "severity": "low",
+              "rating": "4"
+            },
+            {
+              "id": "5",
+              "customer": "Hina",
+              "plan": "Enterprise",
+              "feedback": "Need audit logs for admin actions",
+              "severity": "medium",
+              "rating": "3"
+            }
+          ]
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "latency_ms": 0,
+        "output_summary": "{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan': 'Free', 'feedback': 'I cannot find the export button on mobile', 'severity': 'medium', 'rating': '3'}, {'id': '3', 'customer': 'Sara', 'plan': 'Enterprise', 'feedback': 'Great support but PDF upload failed twice', 'severity': 'high', 'rating': '2'}, {'id': '4', 'customer': 'Usman', 'plan': 'Pro', 'feedback': 'Charts are useful but the filter labels are confusing', 'severity': 'low', 'rating': '4'}, {'id': '5', 'customer': 'Hina', 'plan': 'Enterprise', 'feedback': 'Need audit logs for admin actions', 'severity': 'medium', 'rating': '3'}]}",
+        "span_id": "2d75e7bc-c1be-4531-8101-5d78a6cd6d05",
+        "sequence": 4,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "agent_step",
+        "agent_id": "cleaner",
+        "node_id": "cleaner",
+        "input_summary": "Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Data Cleaner\nRole: Inspects CSV quality\nGoal: Summarize rows, columns, and missing values\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min'",
+        "output_summary": "[MOCK PROVIDER OUTPUT - configure OPENAI_API_KEY or Ollama for real LLM output]\nRole focus: You are Data Cleaner. Work only within the AgentForge local workflow. Be specific, structured, and honest about uncertainty.\nTask context: Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Data Cleaner\nRole: Inspects CSV quality\nGoal: Summarize rows, columns, and missing values\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan': 'Free', 'feed\nProduced a structured local dry-run response from provided context.",
+        "latency_ms": 0,
+        "token_usage": {
+          "prompt_chars": 2359
+        },
+        "cost_estimate": 0.0,
+        "span_id": "e73be0cb-a545-492a-8ac0-97432fbfefca",
+        "sequence": 5,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "agent_step",
+        "agent_id": "analyst",
+        "node_id": "analyst",
+        "input_summary": "Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Feedback Analyst\nRole: Groups complaints and opportunities\nGoal: Find top themes and customer pain points\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats",
+        "output_summary": "[MOCK PROVIDER OUTPUT - configure OPENAI_API_KEY or Ollama for real LLM output]\nRole focus: You are Feedback Analyst. Work only within the AgentForge local workflow. Be specific, structured, and honest about uncertainty.\nTask context: Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Feedback Analyst\nRole: Groups complaints and opportunities\nGoal: Find top themes and customer pain points\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan\nProduced a structured local dry-run response from provided conte",
+        "latency_ms": 0,
+        "token_usage": {
+          "prompt_chars": 3591
+        },
+        "cost_estimate": 0.0,
+        "span_id": "b17a22a4-6c57-4851-9b15-ef1c2d452607",
+        "sequence": 6,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "agent_step",
+        "agent_id": "classifier",
+        "node_id": "classifier",
+        "input_summary": "Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Bug Classifier\nRole: Classifies feedback severity\nGoal: Prioritize issues by severity and product impact\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats'",
+        "output_summary": "[MOCK PROVIDER OUTPUT - configure OPENAI_API_KEY or Ollama for real LLM output]\nRole focus: You are Bug Classifier. Work only within the AgentForge local workflow. Be specific, structured, and honest about uncertainty.\nTask context: Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Bug Classifier\nRole: Classifies feedback severity\nGoal: Prioritize issues by severity and product impact\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan'\nProduced a structured local dry-run response from provided context",
+        "latency_ms": 0,
+        "token_usage": {
+          "prompt_chars": 4804
+        },
+        "cost_estimate": 0.0,
+        "span_id": "ed145a95-daaf-4709-9e17-2dba1773c0cc",
+        "sequence": 7,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "policy_check",
+        "agent_id": "writer",
+        "tool_name": "markdown_report",
+        "tool_input": {
+          "input": "Analyze the provided customer feedback and produce an evidence-backed executive summary."
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "output_summary": "Allowed by policy",
+        "span_id": "af1745a2-7f40-4c15-b08a-f7b4f3eeac04",
+        "sequence": 8,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "tool_call",
+        "agent_id": "writer",
+        "tool_name": "markdown_report",
+        "tool_input": {
+          "input": "Analyze the provided customer feedback and produce an evidence-backed executive summary."
+        },
+        "tool_output": {
+          "path": "storage\\reports\\manual.md",
+          "bytes": 25
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "latency_ms": 0,
+        "output_summary": "{'path': 'storage\\\\reports\\\\manual.md', 'bytes': 25}",
+        "span_id": "888a1739-e93a-4c09-94b1-ecbfcdbea532",
+        "sequence": 9,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "policy_check",
+        "agent_id": "writer",
+        "tool_name": "json_export",
+        "tool_input": {
+          "payload": {
+            "input": "Analyze the provided customer feedback and produce an evidence-backed executive summary."
+          },
+          "run_id": "customer-feedback-proof",
+          "storage_dir": "E:\\Github Profile Project Enhancment\\agentforge-studio\\docs\\runtime_evidence\\run_outputs\\customer-feedback"
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "output_summary": "Allowed by policy",
+        "span_id": "1f1ac4d8-f434-49cb-bddd-700dec97ad22",
+        "sequence": 10,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "tool_call",
+        "agent_id": "writer",
+        "tool_name": "json_export",
+        "tool_input": {
+          "payload": {
+            "input": "Analyze the provided customer feedback and produce an evidence-backed executive summary."
+          },
+          "run_id": "customer-feedback-proof",
+          "storage_dir": "E:\\Github Profile Project Enhancment\\agentforge-studio\\docs\\runtime_evidence\\run_outputs\\customer-feedback"
+        },
+        "tool_output": {
+          "path": "E:\\Github Profile Project Enhancment\\agentforge-studio\\docs\\runtime_evidence\\run_outputs\\customer-feedback\\exports\\customer-feedback-proof.json",
+          "keys": [
+            "input"
+          ]
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "latency_ms": 0,
+        "output_summary": "{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\docs\\\\runtime_evidence\\\\run_outputs\\\\customer-feedback\\\\exports\\\\customer-feedback-proof.json', 'keys': ['input']}",
+        "span_id": "e6ab09d3-66c9-476a-bef2-16deb858d845",
+        "sequence": 11,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "agent_step",
+        "agent_id": "writer",
+        "node_id": "writer",
+        "input_summary": "Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Executive Summary Writer\nRole: Writes leadership-ready summary\nGoal: Produce recommendations\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'m",
+        "output_summary": "[MOCK PROVIDER OUTPUT - configure OPENAI_API_KEY or Ollama for real LLM output]\nRole focus: You are Executive Summary Writer. Work only within the AgentForge local workflow. Be specific, structured, and honest about uncertainty.\nTask context: Pack: Customer Feedback Intelligence Team v1.0.0\nAgent: Executive Summary Writer\nRole: Writes leadership-ready summary\nGoal: Produce recommendations\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\n- csv_analyzer: {'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan': 'Free', 'f\nProduced a structured local dry-run response from provid",
+        "latency_ms": 0,
+        "token_usage": {
+          "prompt_chars": 6289
+        },
+        "cost_estimate": 0.0,
+        "span_id": "a5747c6d-de74-4288-b717-dc32341b3fe0",
+        "sequence": 12,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "tool_call",
+        "tool_name": "markdown_report",
+        "tool_input": {
+          "title": "Customer Feedback Intelligence Team"
+        },
+        "tool_output": {
+          "path": "E:\\Github Profile Project Enhancment\\agentforge-studio\\docs\\runtime_evidence\\run_outputs\\customer-feedback\\reports\\customer-feedback-proof.md",
+          "bytes": 7238
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "output_summary": "{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\docs\\\\runtime_evidence\\\\run_outputs\\\\customer-feedback\\\\reports\\\\customer-feedback-proof.md', 'bytes': 7238}",
+        "span_id": "4794491d-8c53-466e-a80c-644849d0b998",
+        "sequence": 13,
+        "run_id": "customer-feedback-proof"
+      },
+      {
+        "event_type": "workflow_completed",
+        "output_summary": "# AgentForge Run Output\n\n## Tool Results\n\n### csv_analyzer\n```json\n{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan': 'Free', 'feedback': 'I cannot find the export button on mobile', 'severity': 'medium', 'rating': '3'}, {'id': '3', 'customer': 'Sara', 'plan': 'Enterprise', 'feedback': 'Great support but PDF upload failed twice', 'severity': 'high', 'rating': '2'}, {'id': '4', 'customer': 'Usman', 'plan': 'Pro', 'feedback': 'Charts are useful but the filter labels are confusing', 'severity': 'low', 'rating': '4'}, {'id': '5', 'customer': 'Hina', 'plan': 'Enterprise', 'feedback': 'Need audit logs for admin actions', 'severity': 'medium",
+        "span_id": "e61c7834-d7c7-441a-9abe-2d2e18715969",
+        "sequence": 14,
+        "run_id": "customer-feedback-proof"
+      }
+    ],
+    "elapsed_ms": 3.645
+  },
+  {
+    "run_id": "research-approval-proof",
+    "pack": "Research Team",
+    "provider": "mock",
+    "result": {
+      "waiting_for_approval": true,
+      "error": null,
+      "steps": 2,
+      "used_tools": [
+        "file_reader"
+      ],
+      "output_bytes": 1321
+    },
+    "approval_count": 1,
+    "trace": [
+      {
+        "event_type": "workflow_started",
+        "input_summary": "Analyze the provided customer feedback and produce an evidence-backed executive summary.",
+        "output_summary": "Workflow type: supervisor_workers",
+        "span_id": "d9f751d5-2c80-4f39-b374-2df7afec2cc7",
+        "sequence": 1,
+        "run_id": "research-approval-proof"
+      },
+      {
+        "event_type": "agent_step",
+        "agent_id": "planner",
+        "node_id": "planner",
+        "input_summary": "Pack: Research Team v1.0.0\nAgent: Planner Agent\nRole: Breaks user request into subtasks\nGoal: Create a clear plan for other agents\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\nNo tool results yet.\n\nPrevious agent outputs:\nNo previous agent outputs yet.\n\nReturn an actionable, structured answer for your part of the workflow.",
+        "output_summary": "[MOCK PROVIDER OUTPUT - configure OPENAI_API_KEY or Ollama for real LLM output]\nRole focus: You are Planner Agent. Work only within the AgentForge local workflow. Be specific, structured, and honest about uncertainty.\nTask context: Pack: Research Team v1.0.0\nAgent: Planner Agent\nRole: Breaks user request into subtasks\nGoal: Create a clear plan for other agents\n\nUser task:\nAnalyze the provided customer feedback and produce an evidence-backed executive summary.\n\nTool results:\nNo tool results yet.\n\nPrevious agent outputs:\nNo previous agent outputs yet.\n\nReturn an actionable, structured answer for your part of the workflow.\nProduced a structured local dry-run response from provided context.",
+        "latency_ms": 0,
+        "token_usage": {
+          "prompt_chars": 520
+        },
+        "cost_estimate": 0.0,
+        "span_id": "fcd60ede-1784-419c-bc9c-d0a1cc41cd5a",
+        "sequence": 2,
+        "run_id": "research-approval-proof"
+      },
+      {
+        "event_type": "policy_check",
+        "agent_id": "researcher",
+        "tool_name": "file_reader",
+        "tool_input": {
+          "path": "sample_data/customer_feedback.csv",
+          "size_bytes": 0
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "output_summary": "Allowed by policy",
+        "span_id": "9b02b91d-92c6-40f5-a6cc-57ba9d125e93",
+        "sequence": 3,
+        "run_id": "research-approval-proof"
+      },
+      {
+        "event_type": "tool_call",
+        "agent_id": "researcher",
+        "tool_name": "file_reader",
+        "tool_input": {
+          "path": "sample_data/customer_feedback.csv",
+          "size_bytes": 0
+        },
+        "tool_output": {
+          "path": "sample_data\\customer_feedback.csv",
+          "bytes": 383,
+          "text_preview": "id,customer,plan,feedback,severity,rating\n1,Amina,Pro,\"Dashboard is slow when loading large CSV exports\",high,2\n2,Omar,Free,\"I cannot find the export button on mobile\",medium,3\n3,Sara,Enterprise,\"Great support but PDF upload failed twice\",high,2\n4,Usman,Pro,\"Charts are useful but the filter labels are confusing\",low,4\n5,Hina,Enterprise,\"Need audit logs for admin actions\",medium,3\n"
+        },
+        "policy_decision": "allow",
+        "risk_level": "low",
+        "latency_ms": 2,
+        "output_summary": "{'path': 'sample_data\\\\customer_feedback.csv', 'bytes': 383, 'text_preview': 'id,customer,plan,feedback,severity,rating\\n1,Amina,Pro,\"Dashboard is slow when loading large CSV exports\",high,2\\n2,Omar,Free,\"I cannot find the export button on mobile\",medium,3\\n3,Sara,Enterprise,\"Great support but PDF upload failed twice\",high,2\\n4,Usman,Pro,\"Charts are useful but the filter labels are confusing\",low,4\\n5,Hina,Enterprise,\"Need audit logs for admin actions\",medium,3\\n'}",
+        "span_id": "b1cc0b5f-f079-4557-b59d-208108f78f73",
+        "sequence": 4,
+        "run_id": "research-approval-proof"
+      },
+      {
+        "event_type": "policy_check",
+        "agent_id": "researcher",
+        "tool_name": "web_search",
+        "tool_input": {
+          "query": "Analyze the provided customer feedback and produce an evidence-backed executive summary."
+        },
+        "policy_decision": "require_human_approval",
+        "risk_level": "medium",
+        "output_summary": "Tool `web_search` requires approval by pack policy",
+        "span_id": "650321ab-c606-48ef-ab28-7ee13c19c752",
+        "sequence": 5,
+        "run_id": "research-approval-proof"
+      },
+      {
+        "event_type": "approval_created",
+        "agent_id": "researcher",
+        "tool_name": "web_search",
+        "tool_input": {
+          "query": "Analyze the provided customer feedback and produce an evidence-backed executive summary."
+        },
+        "policy_decision": "require_human_approval",
+        "risk_level": "medium",
+        "output_summary": "Approval request approval-1 created",
+        "span_id": "6dc9a3f5-a9e3-498b-a1d3-eae20b92a178",
+        "sequence": 6,
+        "run_id": "research-approval-proof"
+      }
+    ],
+    "elapsed_ms": 2.823
+  }
+]

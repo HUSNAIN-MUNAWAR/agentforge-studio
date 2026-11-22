@@ -30,7 +30,7 @@ The app ships with five working packs:
 
 ## Proof It Runs
 
-The screenshots below were captured from the running application on June 26, 2026 using the included screenshot capture script.
+The screenshots below were captured from the running application using the included screenshot capture script. The current runtime evidence below is generated locally from the checked-in workflow and tool paths.
 
 Validation performed locally:
 
@@ -48,6 +48,22 @@ Notes:
 - The demo screenshots use SQLite, sync queue mode, and the mock LLM provider so the project can run without Docker, Redis, or API keys.
 - Docker Compose deployment is included for PostgreSQL, Redis, backend, worker, frontend, and optional Ollama.
 - `npm audit` currently reports two moderate PostCSS advisories through Next.js. The critical Next.js advisories were removed by upgrading to Next `15.5.19`.
+
+### Measured runtime evidence
+
+Run the real local workflow/tool/policy path with:
+
+```bash
+make runtime-evidence
+```
+
+This executes the Customer Feedback pack against the checked-in CSV, writes a
+real Markdown report and JSON export, then executes the Research pack until
+the policy engine creates its human-approval request. It also writes an event
+trace and an MP4 animation under [`docs/runtime_evidence/`](docs/runtime_evidence/).
+The provider is explicitly `MockProvider` because no authorized OpenAI-compatible
+key or local Ollama model is configured; the evidence does not present mock
+responses as real LLM output.
 
 ## Screenshots
 
