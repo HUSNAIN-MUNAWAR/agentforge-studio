@@ -12,6 +12,18 @@ class LLMResult:
     cost_estimate: float = 0.0
 
 
+class ProviderError(RuntimeError):
+    """A real-provider failure that must never be relabeled as mock output."""
+
+
+class ProviderConfigurationError(ProviderError):
+    pass
+
+
+class ProviderResponseError(ProviderError):
+    pass
+
+
 class BaseProvider:
     provider_name = "base"
 
@@ -43,7 +55,7 @@ class OpenAICompatibleProvider(BaseProvider):
 
     def generate(self, system_prompt: str, user_prompt: str, model: str | None = None) -> LLMResult:
         if not self.api_key:
-            return MockProvider().generate(system_prompt, user_prompt, model)
+            raise ProviderConfigurationError("OpenAI-compatible provider requires an API key; select llm_provider=mock explicitly for dry-run output")
         payload = {
             "model": model or "gpt-4o-mini",
             "messages": [
@@ -54,11 +66,19 @@ class OpenAICompatibleProvider(BaseProvider):
             "max_tokens": self.max_tokens,
         }
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
-        with httpx.Client(timeout=60) as client:
-            resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
-        text = data["choices"][0]["message"]["content"]
+        try:
+            with httpx.Client(timeout=60) as client:
+                resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=payload)
+                resp.raise_for_status()
+                data = resp.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            raise ProviderError(f"OpenAI-compatible provider request failed: {exc}") from exc
+        try:
+            text = data["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise ProviderResponseError("OpenAI-compatible provider returned no assistant message") from exc
+        if not isinstance(text, str) or not text.strip():
+            raise ProviderResponseError("OpenAI-compatible provider returned an empty assistant message")
         usage = data.get("usage", {})
         return LLMResult(text=text, provider="openai_compatible", model=payload["model"], token_usage=usage)
 
@@ -77,9 +97,12 @@ class OllamaProvider(BaseProvider):
                 resp = client.post(f"{self.base_url}/api/generate", json=payload)
                 resp.raise_for_status()
                 data = resp.json()
-            return LLMResult(text=data.get("response", ""), provider="ollama", model=payload["model"], token_usage={})
-        except Exception:
-            return MockProvider().generate(system_prompt, user_prompt, model)
+        except (httpx.HTTPError, ValueError) as exc:
+            raise ProviderError(f"Ollama provider request failed: {exc}") from exc
+        text = data.get("response") if isinstance(data, dict) else None
+        if not isinstance(text, str) or not text.strip():
+            raise ProviderResponseError("Ollama provider returned an empty response")
+        return LLMResult(text=text, provider="ollama", model=payload["model"], token_usage={})
 
 
 def provider_from_settings(provider_name: str, settings: dict[str, Any]) -> BaseProvider:
