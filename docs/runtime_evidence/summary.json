@@ -16,7 +16,7 @@
       ],
       "trace_events": 14,
       "approval_count": 0,
-      "elapsed_ms": 3.645
+      "elapsed_ms": 3.0
     },
     {
       "run_id": "research-approval-proof",
@@ -28,7 +28,7 @@
       ],
       "trace_events": 6,
       "approval_count": 1,
-      "elapsed_ms": 2.823
+      "elapsed_ms": 0.505
     }
   ],
   "video": {
@@ -40,16 +40,16 @@
   },
   "artifacts": {
     "agent-runtime-trace.json": {
-      "bytes": 26906,
-      "sha256": "cb5c8b41ade803854c42db71169b89280e32d8b4b296e36fd79efa3550c1dc2d"
+      "bytes": 26904,
+      "sha256": "856a6a0da23cdd3cf49f998d44b2cddf95cf9be0af7f6cd711335ddfab6f7f66"
     },
     "agent-runtime-trace.csv": {
       "bytes": 11110,
-      "sha256": "e2bc0607998ccd7a62f4ca966a5f6cef59f0cfb6d402020edfdf8a7e4552fa88"
+      "sha256": "dd8af320f469dca847632a678398433246024656c194df3b8eee612f67c0b53c"
     },
     "agent-runtime-trace.mp4": {
-      "bytes": 413998,
-      "sha256": "abc4eff5fc33d7ca7965029dfed657ae0f48930facd35537010d5fbc349da3b3"
+      "bytes": 413095,
+      "sha256": "3f341671f84bceea2f375e905a0baff397899ce3ef18964556168d6ba5225e5f"
     },
     "agent-runtime-trace-poster.jpg": {
       "bytes": 61685,

@@ -21,7 +21,7 @@
         "event_type": "workflow_started",
         "input_summary": "Analyze the provided customer feedback and produce an evidence-backed executive summary.",
         "output_summary": "Workflow type: planner_executor",
-        "span_id": "97ced11b-b773-4b4b-a864-477cd776dec0",
+        "span_id": "5cd02cd2-e8b6-4f2a-9e04-009ab460c214",
         "sequence": 1,
         "run_id": "customer-feedback-proof"
       },
@@ -36,7 +36,7 @@
           "prompt_chars": 521
         },
         "cost_estimate": 0.0,
-        "span_id": "e211034d-52ef-41cc-b2cc-9058b96965bc",
+        "span_id": "1286b867-39d8-49c0-bdee-84381292c0b3",
         "sequence": 2,
         "run_id": "customer-feedback-proof"
       },
@@ -51,7 +51,7 @@
         "policy_decision": "allow",
         "risk_level": "low",
         "output_summary": "Allowed by policy",
-        "span_id": "4fc2b9bf-2841-46d5-ab77-5cad478e128a",
+        "span_id": "348e4668-40b3-43f4-8b6f-79fede99c4c3",
         "sequence": 3,
         "run_id": "customer-feedback-proof"
       },
@@ -141,7 +141,7 @@
         "risk_level": "low",
         "latency_ms": 0,
         "output_summary": "{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan': 'Free', 'feedback': 'I cannot find the export button on mobile', 'severity': 'medium', 'rating': '3'}, {'id': '3', 'customer': 'Sara', 'plan': 'Enterprise', 'feedback': 'Great support but PDF upload failed twice', 'severity': 'high', 'rating': '2'}, {'id': '4', 'customer': 'Usman', 'plan': 'Pro', 'feedback': 'Charts are useful but the filter labels are confusing', 'severity': 'low', 'rating': '4'}, {'id': '5', 'customer': 'Hina', 'plan': 'Enterprise', 'feedback': 'Need audit logs for admin actions', 'severity': 'medium', 'rating': '3'}]}",
-        "span_id": "2d75e7bc-c1be-4531-8101-5d78a6cd6d05",
+        "span_id": "301afcb7-a035-40f4-ba83-882601cc3ee9",
         "sequence": 4,
         "run_id": "customer-feedback-proof"
       },
@@ -156,7 +156,7 @@
           "prompt_chars": 2359
         },
         "cost_estimate": 0.0,
-        "span_id": "e73be0cb-a545-492a-8ac0-97432fbfefca",
+        "span_id": "03a693cf-a496-4a90-9992-2d552fea2ee4",
         "sequence": 5,
         "run_id": "customer-feedback-proof"
       },
@@ -171,7 +171,7 @@
           "prompt_chars": 3591
         },
         "cost_estimate": 0.0,
-        "span_id": "b17a22a4-6c57-4851-9b15-ef1c2d452607",
+        "span_id": "bae2f019-2182-4243-ae30-566026eaaa48",
         "sequence": 6,
         "run_id": "customer-feedback-proof"
       },
@@ -186,7 +186,7 @@
           "prompt_chars": 4804
         },
         "cost_estimate": 0.0,
-        "span_id": "ed145a95-daaf-4709-9e17-2dba1773c0cc",
+        "span_id": "7c0d7970-dcc0-4434-b001-21dcb0ceff9a",
         "sequence": 7,
         "run_id": "customer-feedback-proof"
       },
@@ -200,7 +200,7 @@
         "policy_decision": "allow",
         "risk_level": "low",
         "output_summary": "Allowed by policy",
-        "span_id": "af1745a2-7f40-4c15-b08a-f7b4f3eeac04",
+        "span_id": "0e02b716-8398-4756-90ce-82a40060fedb",
         "sequence": 8,
         "run_id": "customer-feedback-proof"
       },
@@ -219,7 +219,7 @@
         "risk_level": "low",
         "latency_ms": 0,
         "output_summary": "{'path': 'storage\\\\reports\\\\manual.md', 'bytes': 25}",
-        "span_id": "888a1739-e93a-4c09-94b1-ecbfcdbea532",
+        "span_id": "aabe238c-b206-4d8a-80a1-7c15d8b4d03e",
         "sequence": 9,
         "run_id": "customer-feedback-proof"
       },
@@ -237,7 +237,7 @@
         "policy_decision": "allow",
         "risk_level": "low",
         "output_summary": "Allowed by policy",
-        "span_id": "1f1ac4d8-f434-49cb-bddd-700dec97ad22",
+        "span_id": "53bfea6f-b20e-4444-8f94-6f4b0dfa48ce",
         "sequence": 10,
         "run_id": "customer-feedback-proof"
       },
@@ -262,7 +262,7 @@
         "risk_level": "low",
         "latency_ms": 0,
         "output_summary": "{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\docs\\\\runtime_evidence\\\\run_outputs\\\\customer-feedback\\\\exports\\\\customer-feedback-proof.json', 'keys': ['input']}",
-        "span_id": "e6ab09d3-66c9-476a-bef2-16deb858d845",
+        "span_id": "b7b584e3-0ecd-4045-beb0-665a9a3d3a39",
         "sequence": 11,
         "run_id": "customer-feedback-proof"
       },
@@ -277,7 +277,7 @@
           "prompt_chars": 6289
         },
         "cost_estimate": 0.0,
-        "span_id": "a5747c6d-de74-4288-b717-dc32341b3fe0",
+        "span_id": "7e947012-3a16-4cba-9334-1bf71215e3b3",
         "sequence": 12,
         "run_id": "customer-feedback-proof"
       },
@@ -294,19 +294,19 @@
         "policy_decision": "allow",
         "risk_level": "low",
         "output_summary": "{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\docs\\\\runtime_evidence\\\\run_outputs\\\\customer-feedback\\\\reports\\\\customer-feedback-proof.md', 'bytes': 7238}",
-        "span_id": "4794491d-8c53-466e-a80c-644849d0b998",
+        "span_id": "79a533c7-d2a1-4450-aea4-043e8d71b97e",
         "sequence": 13,
         "run_id": "customer-feedback-proof"
       },
       {
         "event_type": "workflow_completed",
         "output_summary": "# AgentForge Run Output\n\n## Tool Results\n\n### csv_analyzer\n```json\n{'path': 'E:\\\\Github Profile Project Enhancment\\\\agentforge-studio\\\\sample_data\\\\customer_feedback.csv', 'row_count': 5, 'columns': ['id', 'customer', 'plan', 'feedback', 'severity', 'rating'], 'missing_values': {'id': 0, 'customer': 0, 'plan': 0, 'feedback': 0, 'severity': 0, 'rating': 0}, 'numeric_stats': {'id': {'min': 1.0, 'max': 5.0, 'mean': 3.0}, 'rating': {'min': 2.0, 'max': 4.0, 'mean': 2.8}}, 'sample_rows': [{'id': '1', 'customer': 'Amina', 'plan': 'Pro', 'feedback': 'Dashboard is slow when loading large CSV exports', 'severity': 'high', 'rating': '2'}, {'id': '2', 'customer': 'Omar', 'plan': 'Free', 'feedback': 'I cannot find the export button on mobile', 'severity': 'medium', 'rating': '3'}, {'id': '3', 'customer': 'Sara', 'plan': 'Enterprise', 'feedback': 'Great support but PDF upload failed twice', 'severity': 'high', 'rating': '2'}, {'id': '4', 'customer': 'Usman', 'plan': 'Pro', 'feedback': 'Charts are useful but the filter labels are confusing', 'severity': 'low', 'rating': '4'}, {'id': '5', 'customer': 'Hina', 'plan': 'Enterprise', 'feedback': 'Need audit logs for admin actions', 'severity': 'medium",
-        "span_id": "e61c7834-d7c7-441a-9abe-2d2e18715969",
+        "span_id": "81412edb-d396-4811-b099-e391645b369f",
         "sequence": 14,
         "run_id": "customer-feedback-proof"
       }
     ],
-    "elapsed_ms": 3.645
+    "elapsed_ms": 3.0
   },
   {
     "run_id": "research-approval-proof",
@@ -327,7 +327,7 @@
         "event_type": "workflow_started",
         "input_summary": "Analyze the provided customer feedback and produce an evidence-backed executive summary.",
         "output_summary": "Workflow type: supervisor_workers",
-        "span_id": "d9f751d5-2c80-4f39-b374-2df7afec2cc7",
+        "span_id": "cbeeef06-15d7-4f94-a15d-68a133992f9d",
         "sequence": 1,
         "run_id": "research-approval-proof"
       },
@@ -342,7 +342,7 @@
           "prompt_chars": 520
         },
         "cost_estimate": 0.0,
-        "span_id": "fcd60ede-1784-419c-bc9c-d0a1cc41cd5a",
+        "span_id": "d3a04a4f-628c-49c1-a28d-2ba8e43f23d5",
         "sequence": 2,
         "run_id": "research-approval-proof"
       },
@@ -357,7 +357,7 @@
         "policy_decision": "allow",
         "risk_level": "low",
         "output_summary": "Allowed by policy",
-        "span_id": "9b02b91d-92c6-40f5-a6cc-57ba9d125e93",
+        "span_id": "3e06af9c-0f0c-491d-8758-844eb1337eec",
         "sequence": 3,
         "run_id": "research-approval-proof"
       },
@@ -376,9 +376,9 @@
         },
         "policy_decision": "allow",
         "risk_level": "low",
-        "latency_ms": 2,
+        "latency_ms": 0,
         "output_summary": "{'path': 'sample_data\\\\customer_feedback.csv', 'bytes': 383, 'text_preview': 'id,customer,plan,feedback,severity,rating\\n1,Amina,Pro,\"Dashboard is slow when loading large CSV exports\",high,2\\n2,Omar,Free,\"I cannot find the export button on mobile\",medium,3\\n3,Sara,Enterprise,\"Great support but PDF upload failed twice\",high,2\\n4,Usman,Pro,\"Charts are useful but the filter labels are confusing\",low,4\\n5,Hina,Enterprise,\"Need audit logs for admin actions\",medium,3\\n'}",
-        "span_id": "b1cc0b5f-f079-4557-b59d-208108f78f73",
+        "span_id": "c8b2d3e2-7a1b-45e9-8ef6-c97038a05c71",
         "sequence": 4,
         "run_id": "research-approval-proof"
       },
@@ -392,7 +392,7 @@
         "policy_decision": "require_human_approval",
         "risk_level": "medium",
         "output_summary": "Tool `web_search` requires approval by pack policy",
-        "span_id": "650321ab-c606-48ef-ab28-7ee13c19c752",
+        "span_id": "e5599f7d-b4cd-4365-999b-f52db4449a37",
         "sequence": 5,
         "run_id": "research-approval-proof"
       },
@@ -406,11 +406,11 @@
         "policy_decision": "require_human_approval",
         "risk_level": "medium",
         "output_summary": "Approval request approval-1 created",
-        "span_id": "6dc9a3f5-a9e3-498b-a1d3-eae20b92a178",
+        "span_id": "c21cecbb-8ceb-46b6-b6c3-31d0d6faf181",
         "sequence": 6,
         "run_id": "research-approval-proof"
       }
     ],
-    "elapsed_ms": 2.823
+    "elapsed_ms": 0.505
   }
 ]
