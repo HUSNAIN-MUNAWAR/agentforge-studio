@@ -4,7 +4,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.core.config import get_settings
 from backend.app.core.logging import configure_logging
 from backend.app.database import Base, engine, SessionLocal
-from backend.app.models import ToolDefinition
 from backend.app.routers import approvals, evals, files, health, memory, packs, runs, settings as settings_router, tools as tools_router, traces, websocket
 from backend.app.services.seed import seed_builtin_packs, seed_tool_definitions
 

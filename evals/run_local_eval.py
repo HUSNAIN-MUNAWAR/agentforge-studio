@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from agent_engine.evaluator import RuleBasedEvaluator
-from agent_engine.pack_schema import validate_pack_yaml
+from agent_engine.evaluator import RuleBasedEvaluator  # noqa: E402
+from agent_engine.pack_schema import validate_pack_yaml  # noqa: E402
 
 
 

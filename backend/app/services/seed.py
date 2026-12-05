@@ -1,6 +1,5 @@
 import uuid
 from pathlib import Path
-import yaml
 from sqlalchemy.orm import Session
 from agent_engine.pack_schema import validate_pack_yaml
 from tools.registry import get_tool_registry

@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from agent_engine.pack_schema import validate_pack_yaml
+from agent_engine.pack_schema import validate_pack_yaml  # noqa: E402
 
 
 
