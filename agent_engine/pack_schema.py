@@ -10,10 +10,11 @@ WorkflowType = Literal[
     "parallel_research",
     "human_approval",
 ]
+ProviderType = Literal["mock", "ollama", "openai_compatible"]
 
 
 class ModelConfig(BaseModel):
-    default_provider: str = "openai_compatible"
+    default_provider: ProviderType = "openai_compatible"
     default_model: str = "gpt-4o-mini"
     fallback_provider: str | None = "ollama"
 

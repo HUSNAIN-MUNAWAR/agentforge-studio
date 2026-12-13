@@ -1,4 +1,6 @@
 from functools import lru_cache
+from typing import Literal
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,13 +15,13 @@ class Settings(BaseSettings):
     openai_base_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-4o-mini"
     ollama_base_url: str = "http://localhost:11434"
-    llm_provider: str = "openai_compatible"
-    llm_temperature: float = 0.2
-    llm_max_tokens: int = 1200
-    max_steps_per_run: int = 32
-    max_cost_per_run_usd: float = 1.0
+    llm_provider: Literal["mock", "ollama", "openai_compatible"] = "openai_compatible"
+    llm_temperature: float = Field(default=0.2, ge=0, le=2)
+    llm_max_tokens: int = Field(default=1200, ge=1, le=32768)
+    max_steps_per_run: int = Field(default=32, ge=1, le=1000)
+    max_cost_per_run_usd: float = Field(default=1.0, ge=0, le=100000)
     web_search_endpoint: str = ""
-    max_upload_mb: int = 10
+    max_upload_mb: int = Field(default=10, ge=1, le=1024)
     cors_origins: str = "http://localhost:3000"
     jwt_secret: str = "change-me-for-local-dev"
     metrics_enabled: bool = True

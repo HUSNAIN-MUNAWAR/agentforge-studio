@@ -7,6 +7,7 @@ from agent_engine.providers import (
     ProviderConfigurationError,
     ProviderError,
     ProviderResponseError,
+    provider_from_settings,
 )
 
 
@@ -45,3 +46,8 @@ def test_empty_provider_response_is_rejected(monkeypatch):
     monkeypatch.setattr(httpx, "Client", lambda *args, **kwargs: Client())
     with pytest.raises(ProviderResponseError, match="empty response"):
         OllamaProvider("http://localhost:11434").generate("system", "user")
+
+
+def test_unknown_provider_fails_closed_instead_of_returning_mock():
+    with pytest.raises(ProviderConfigurationError, match="Unsupported LLM provider"):
+        provider_from_settings("not-a-provider", {"llm_provider": "not-a-provider"})

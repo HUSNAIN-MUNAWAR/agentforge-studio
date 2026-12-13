@@ -120,6 +120,14 @@ class AgentGraphRunner:
                 continue
             if approval_key in context.approved_tool_inputs:
                 tool_input = context.approved_tool_inputs[approval_key] or tool_input
+                # An approval authorizes this reviewed input; it must not bypass
+                # hard policy rules, disabled tools, or run limits. Approval
+                # only satisfies the require_human_approval outcome.
+                decision = policy.decide(tool_name, tool.risk_level, tool_input, agent_id=agent.id, action_type="tool_call", current_step=step, current_cost=cost)
+                self._trace(context, event_type="policy_check", agent_id=agent.id, tool_name=tool_name, tool_input=tool_input, policy_decision=decision.decision, risk_level=tool.risk_level, output_summary=f"Rechecked approved input: {decision.reason}")
+                if decision.decision == "block":
+                    self._trace(context, event_type="tool_blocked", agent_id=agent.id, tool_name=tool_name, tool_input=tool_input, policy_decision="block", risk_level=tool.risk_level, status="blocked", output_summary=decision.reason)
+                    continue
                 decision_text = "allow_after_approval"
             else:
                 decision = policy.decide(tool_name, tool.risk_level, tool_input, agent_id=agent.id, action_type="tool_call", current_step=step, current_cost=cost)

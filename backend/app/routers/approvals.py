@@ -21,19 +21,20 @@ def approve(approval_id: str, payload: ApprovalAction | None = None, db: Session
     item = db.get(ApprovalRequest, approval_id)
     if not item:
         raise HTTPException(404, "Approval not found")
+    if item.status != "pending":
+        raise HTTPException(409, f"Approval is already {item.status}")
+    run = db.get(Run, item.run_id)
+    if not run or run.status != "waiting_approval":
+        raise HTTPException(409, "Approval is not attached to a run waiting for approval")
     item.status = "approved"
     item.resolved_at = datetime.utcnow()
-    if payload and payload.edited_tool_input:
+    if payload and payload.edited_tool_input is not None:
         item.tool_input = payload.edited_tool_input
-    run = db.get(Run, item.run_id)
-    if run and run.status == "waiting_approval":
-        run.status = "queued"
-        db.add(TraceSpan(span_id=str(uuid.uuid4()), run_id=run.id, event_type="approval_decision", agent_id=item.agent_id, tool_name=item.tool_name, tool_input=item.tool_input, policy_decision="approved", risk_level=item.risk_level, output_summary="Human approved tool action; run queued for resume."))
-        db.commit()
-        metrics.approvals_total.labels(status="approved").inc()
-        enqueue_or_execute(db, run, run.file_ids or [], resume=True)
-    else:
-        db.commit()
+    run.status = "queued"
+    db.add(TraceSpan(span_id=str(uuid.uuid4()), run_id=run.id, event_type="approval_decision", agent_id=item.agent_id, tool_name=item.tool_name, tool_input=item.tool_input, policy_decision="approved", risk_level=item.risk_level, output_summary="Human approved tool action; run queued for resume."))
+    db.commit()
+    metrics.approvals_total.labels(status="approved").inc()
+    enqueue_or_execute(db, run, run.file_ids or [], resume=True)
     return {"status": item.status, "run_status": run.status if run else None}
 
 
@@ -42,6 +43,8 @@ def reject(approval_id: str, db: Session = Depends(get_db)):
     item = db.get(ApprovalRequest, approval_id)
     if not item:
         raise HTTPException(404, "Approval not found")
+    if item.status != "pending":
+        raise HTTPException(409, f"Approval is already {item.status}")
     item.status = "rejected"
     item.resolved_at = datetime.utcnow()
     run = db.get(Run, item.run_id)

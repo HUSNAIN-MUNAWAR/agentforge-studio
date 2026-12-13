@@ -24,6 +24,9 @@ class ProviderResponseError(ProviderError):
     pass
 
 
+SUPPORTED_PROVIDERS = {"mock", "ollama", "openai_compatible"}
+
+
 class BaseProvider:
     provider_name = "base"
 
@@ -108,6 +111,10 @@ class OllamaProvider(BaseProvider):
 def provider_from_settings(provider_name: str, settings: dict[str, Any]) -> BaseProvider:
     forced = settings.get("llm_provider") or provider_name
     temperature = float(settings.get("llm_temperature", 0.2))
+    if not isinstance(forced, str) or forced not in SUPPORTED_PROVIDERS:
+        raise ProviderConfigurationError(
+            f"Unsupported LLM provider `{forced}`; choose one of {sorted(SUPPORTED_PROVIDERS)}"
+        )
     if forced == "mock":
         return MockProvider()
     if forced == "ollama" or provider_name == "ollama":
@@ -119,4 +126,3 @@ def provider_from_settings(provider_name: str, settings: dict[str, Any]) -> Base
             temperature=temperature,
             max_tokens=int(settings.get("llm_max_tokens", 1200)),
         )
-    return MockProvider()

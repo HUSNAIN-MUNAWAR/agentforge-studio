@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Literal
 from datetime import datetime
 from pydantic import BaseModel, Field
 
@@ -81,10 +81,10 @@ class ApprovalAction(BaseModel):
 
 
 class AppSettingUpdate(BaseModel):
-    provider_type: str | None = None
+    provider_type: Literal["mock", "ollama", "openai_compatible"] | None = None
     model_name: str | None = None
-    base_url: str | None = None
-    temperature: float | None = None
-    max_tokens: int | None = None
-    max_steps_per_run: int | None = None
-    max_cost_per_run_usd: float | None = None
+    base_url: str | None = Field(None, min_length=1, max_length=500)
+    temperature: float | None = Field(None, ge=0, le=2)
+    max_tokens: int | None = Field(None, ge=1, le=32768)
+    max_steps_per_run: int | None = Field(None, ge=1, le=1000)
+    max_cost_per_run_usd: float | None = Field(None, ge=0, le=100000)
