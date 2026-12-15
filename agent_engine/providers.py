@@ -117,9 +117,9 @@ def provider_from_settings(provider_name: str, settings: dict[str, Any]) -> Base
         )
     if forced == "mock":
         return MockProvider()
-    if forced == "ollama" or provider_name == "ollama":
+    if forced == "ollama":
         return OllamaProvider(settings.get("ollama_base_url", "http://localhost:11434"), temperature=temperature)
-    if forced == "openai_compatible" or provider_name == "openai_compatible":
+    if forced == "openai_compatible":
         return OpenAICompatibleProvider(
             settings.get("openai_api_key", ""),
             settings.get("openai_base_url", "https://api.openai.com/v1"),

@@ -51,3 +51,11 @@ def test_empty_provider_response_is_rejected(monkeypatch):
 def test_unknown_provider_fails_closed_instead_of_returning_mock():
     with pytest.raises(ProviderConfigurationError, match="Unsupported LLM provider"):
         provider_from_settings("not-a-provider", {"llm_provider": "not-a-provider"})
+
+
+def test_runtime_provider_override_wins_over_pack_default():
+    provider = provider_from_settings(
+        "ollama",
+        {"llm_provider": "openai_compatible", "openai_api_key": "test-key"},
+    )
+    assert isinstance(provider, OpenAICompatibleProvider)
